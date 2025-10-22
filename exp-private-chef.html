@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Private Chef Dinner — Villa Marevia Experiences</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.experience-page { background:#ffffff; }
+
+    /* Hero */
+    .xp-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with a banner */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 42px 0 26px;
+    }
+    .crumbs{ font-size:.95rem; color:#6b7280; margin-bottom:6px; }
+    .crumbs a{ color:#0ea5e9; text-decoration:none; }
+    .xp-title{ margin:0; font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+    .xp-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .tag{
+      display:inline-flex; align-items:center; gap:6px;
+      background:#ecfeff; border:1px solid #bae6fd; color:#0c4a6e;
+      font-weight:800; border-radius:999px; padding:6px 10px; font-size:.9rem;
+    }
+
+    /* Layout */
+    .xp-wrap{ padding: 20px 0 34px; }
+    .xp-grid{ display:grid; grid-template-columns:1.4fr .86fr; gap:18px; }
+    @media (max-width: 1100px){ .xp-grid{ grid-template-columns:1fr; } }
+
+    /* Gallery (3 photos) */
+    .gallery{
+      border:1px solid #e5e7eb; border-radius:16px; overflow:hidden; background:#fff;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+      padding:10px;
+      display:grid; gap:10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .gallery img{
+      width:100%; aspect-ratio: 4/3; object-fit:cover; display:block; border-radius:12px;
+      background:#e5e7eb;
+    }
+    @media (max-width: 900px){ .gallery{ grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px){ .gallery{ grid-template-columns: 1fr; } }
+
+    /* Cards & bits */
+    .card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:14px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .card h2{ margin:6px 0 10px; font-size:1.25rem; }
+    .muted{ color:#6b7280; font-size:.93rem; }
+    .list-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; }
+    @media (max-width: 640px){ .list-grid{ grid-template-columns:1fr; } }
+    .check{ display:flex; gap:10px; align-items:flex-start; }
+    .check::before{
+      content:"✓"; display:inline-flex; width:22px; height:22px; border-radius:999px;
+      align-items:center; justify-content:center; border:1px solid #bae6fd; background:#ecfeff; color:#0c4a6e; font-weight:800;
+      flex:0 0 22px; margin-top:2px;
+    }
+
+    /* Booking sidebar */
+    .booking{ position: sticky; top: calc(var(--header-h) + 10px); display:grid; gap:10px; }
+    .price{ font-weight:800; font-size:1.15rem; }
+    .divider{ border-top:1px solid #e5e7eb; margin:6px 0; }
+    .field{ display:grid; gap:6px; }
+    .field label{ font-weight:600; color:#374151; }
+    .field input, .field select, .field textarea{
+      padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#111827;
+      transition: border-color .15s ease, box-shadow .15s ease; min-height:44px;
+    }
+    .field textarea{ min-height:92px; resize:vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:#0ea5e9; box-shadow:0 0 0 4px rgba(14,165,233,.15); }
+    .pill{ display:inline-block; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:4px 10px; font-size:.85rem; font-weight:700; }
+
+    .tiny{ font-size:.9rem; color:#6b7280; }
+    .inline-badges{ display:flex; gap:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body class="experience-page">
+
+  <!-- Header (reuse your header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.php#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.php#villas">Villas</a></li>
+            <li><a href="index.php#vehicles">Vehicles</a></li>
+            <li><a href="index.php#guides">Guides</a></li>
+            <li><a href="index.php#experiences">Experiences</a></li>
+            <li><a href="index.php#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-primary" id="bookNow" href="package.php">Build your package</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="xp-hero">
+    <div class="container">
+      <div class="crumbs">
+        <a href="index.php">Home</a> › <a href="index.php#experiences">Experiences</a> › <span>Private Chef Dinner</span>
+      </div>
+      <h1 class="xp-title">Private Chef Dinner</h1>
+      <div class="xp-tags inline-badges">
+        <span class="tag">3-course menu</span>
+        <span class="tag">At your villa</span>
+        <span class="tag">Up to 6 guests</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="xp-wrap">
+    <div class="container xp-grid">
+
+      <!-- Left: details -->
+      <div>
+
+        <!-- Gallery -->
+        <section class="gallery" aria-labelledby="photosTitle">
+          <h2 id="photosTitle" class="sr-only">Photos</h2>
+          <img src="Photos/Experiences/Private Chef Dinner/Chef plating a fine-dining dish at the villa.jpg" alt="Chef plating a fine-dining dish at the villa" loading="lazy">
+          <img src="Photos/Experiences/Private Chef Dinner/Beautiful table setting for a private dinner.jpg" alt="Beautiful table setting for a private dinner" loading="lazy">
+          <img src="Photos/Experiences/Private Chef Dinner/Dessert course being served.jpg" alt="Dessert course being served" loading="lazy">
+        </section>
+
+        <!-- Overview -->
+        <section class="card" id="overview">
+          <h2>Overview</h2>
+          <p>Host a restaurant-quality dinner without leaving your villa. Our chef designs a seasonal menu, shops locally, cooks on-site, and handles the cleanup — you just enjoy.</p>
+          <div class="inline-badges" style="margin-top:8px;">
+            <span class="pill">Choose menu style</span>
+            <span class="pill">Dietaries accommodated</span>
+            <span class="pill">Service 2–3 hours</span>
+          </div>
+        </section>
+
+        <!-- What's included / Good to know -->
+        <section class="card">
+          <h2>What’s included</h2>
+          <div class="list-grid">
+            <div class="check">Private chef & on-site cooking</div>
+            <div class="check">3-course seasonal menu</div>
+            <div class="check">Ingredient sourcing</div>
+            <div class="check">Cleanup after service</div>
+          </div>
+          <h2 style="margin-top:14px;">Good to know</h2>
+          <ul class="muted" style="margin-left:18px; line-height:1.6;">
+            <li>Price covers chef service for up to 4 guests; add LKR 2,500 per extra guest (payable at checkout).</li>
+            <li>We can do vegetarian, vegan, gluten-free — add dietaries in the form.</li>
+            <li>Kitchen access and basic cookware at the villa required.</li>
+          </ul>
+        </section>
+
+        <!-- FAQs (short) -->
+        <section class="card" id="faqs">
+          <h2>FAQs</h2>
+          <p><strong>Can I request a custom menu?</strong> Yes — note your preferences and the chef will suggest options.</p>
+          <p><strong>What time can we start?</strong> Typical service begins 6:30–7:30 PM; choose any 1-hour window.</p>
+          <p class="muted">More questions? <a href="contact.html">Contact us</a>.</p>
+        </section>
+
+      </div>
+
+      <!-- Right: booking / add to package -->
+      <aside class="booking">
+        <section class="card" aria-labelledby="bookTitle">
+          <h2 id="bookTitle">Plan your dinner</h2>
+          <div class="price">From <strong>LKR 24,500</strong> / dinner</div>
+          <div class="divider"></div>
+
+          <form id="xpForm" novalidate>
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="time">Preferred time</label>
+              <input id="time" name="time" type="time" value="19:00" />
+            </div>
+            <div class="field">
+              <label for="guests">Guests</label>
+              <select id="guests" name="guests">
+                <option>1</option><option>2</option><option>3</option><option selected>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dietary">Dietary preferences (optional)</label>
+              <input id="dietary" name="dietary" type="text" placeholder="Vegetarian, gluten-free, nut allergy..." />
+            </div>
+            <div class="field">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" name="notes" placeholder="Occasion, favorite cuisines, kids menu..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Add to package</button>
+            <p class="tiny" style="margin-top:6px;">You can add a villa, vehicle, and guide on the next step.</p>
+          </form>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page logic: Add to package → package.html with params -->
+  <script>
+    (function(){
+      const DEST_PAGE = 'package.php'; // change later if you rename
+      const XP_NAME = 'Private Chef Dinner';
+      const XP_PRICE = 24500; // LKR
+
+      function buildParams() {
+        const d  = document.getElementById('date')?.value || '';
+        const t  = document.getElementById('time')?.value || '';
+        const g  = document.getElementById('guests')?.value || '';
+        const di = document.getElementById('dietary')?.value.trim() || '';
+        const n  = document.getElementById('notes')?.value.trim() || '';
+
+        const p = new URLSearchParams();
+        p.set('experience', XP_NAME);
+        p.set('expPrice', XP_PRICE);
+        if (d)  p.set('expDate', d);
+        if (t)  p.set('expTime', t);
+        if (g)  p.set('expGuests', g);
+        if (di) p.set('expDietary', di);
+        if (n)  p.set('expNotes', n);
+        p.set('apply','1');
+        return p;
+      }
+
+      // Prefill from last XP selections if available
+      (function prefill(){
+        try {
+          const last = JSON.parse(localStorage.getItem('vm_last_xp') || '{}');
+          if (last.expDate)   document.getElementById('date').value = last.expDate;
+          if (last.expTime)   document.getElementById('time').value = last.expTime;
+          if (last.expGuests) document.getElementById('guests').value = last.expGuests;
+        } catch {}
+      })();
+
+      // Form submit
+      document.getElementById('xpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = buildParams();
+        try { localStorage.setItem('vm_last_xp', JSON.stringify({
+          expDate: p.get('expDate'), expTime: p.get('expTime'), expGuests: p.get('expGuests')
+        })); } catch {}
+        location.href = `${DEST_PAGE}?${p.toString()}`;
+      });
+
+      // Header CTA mirrors current form values
+      (function wireHeaderCTA(){
+        const btns = Array.from(document.querySelectorAll('#bookNow, .js-buildpkg, [data-buildpkg]'));
+        if (!btns.length) return;
+        function update(){ const url = `${DEST_PAGE}?${buildParams().toString()}`; btns.forEach(b => b.setAttribute('href', url)); }
+        ['input','change'].forEach(evt => {
+          document.getElementById('date').addEventListener(evt, update);
+          document.getElementById('time').addEventListener(evt, update);
+          document.getElementById('guests').addEventListener(evt, update);
+          document.getElementById('dietary').addEventListener(evt, update);
+          document.getElementById('notes').addEventListener(evt, update);
+        });
+        update();
+      })();
+    })();
+  </script>
+</body>
+</html>

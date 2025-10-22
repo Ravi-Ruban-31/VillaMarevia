@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms & Conditions — Villa Marevia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.terms-page { background:#ffffff; }
+
+    .tm-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with your banner */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 44px 0 30px;
+    }
+    .tm-hero h1{ margin:0 0 6px; font-size:clamp(1.7rem,2.6vw,2.3rem); }
+    .tm-hero p{ color:#4b5563; margin:0; }
+
+    .tm-wrap{ padding:22px 0 40px; }
+    .tm-grid{ display:grid; grid-template-columns: 280px 1fr; gap:18px; }
+    @media (max-width: 980px){ .tm-grid{ grid-template-columns: 1fr; } }
+
+    .toc{
+      position:sticky; top: calc(var(--header-h) + 10px);
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:12px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .toc h3{ margin:0 0 8px; font-size:1rem; }
+    .toc a{ display:block; color:#0ea5e9; text-decoration:none; padding:6px 4px; border-radius:8px; }
+    .toc a:hover{ background:#f0f9ff; }
+
+    .tm-card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:16px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .tm-card h2{ margin:10px 0 8px; font-size:1.25rem; }
+    .tm-card p{ color:#1f2937; }
+    .tm-card ul{ margin:0; padding-left:18px; }
+    .muted{ color:#6b7280; }
+    .tag{ display:inline-block; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:4px 10px; font-size:.85rem; font-weight:700; }
+  </style>
+</head>
+<body class="terms-page">
+
+  <!-- Header (reuse your responsive header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.php#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.php#villas">Villas</a></li>
+            <li><a href="index.ph#vehicles">Vehicles</a></li>
+            <li><a href="index.php#guides">Guides</a></li>
+            <li><a href="index.php#experiences">Experiences</a></li>
+            <li><a href="index.php#about">About</a></li>
+            <li class="hide-on-mobile"><a href="terms.html" aria-current="page">Terms</a></li>
+          </ul>
+          <div class="nav-cta">
+            <button class="btn btn-outline" id="openSignIn" type="button">Sign in</button>
+            <button class="btn btn-outline" id="openSignUp" type="button">Sign up</button>
+            <a class="btn btn-primary" href="index.php#hero">Book now</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="tm-hero">
+    <div class="container">
+      <h1>Terms & Conditions</h1>
+      <p class="muted">Last updated: September 23, 2025 • All prices are shown in <strong>LKR</strong> unless stated otherwise.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="tm-wrap">
+    <div class="container tm-grid">
+      <!-- TOC -->
+      <aside class="toc" aria-label="Table of contents">
+        <h3>On this page</h3>
+        <a href="#intro">1. Introduction</a>
+        <a href="#booking">2. Booking & Contract</a>
+        <a href="#pricing">3. Pricing & Currency (LKR)</a>
+        <a href="#payments">4. Payments</a>
+        <a href="#cancellations">5. Cancellations & Refunds</a>
+        <a href="#changes">6. Changes & No-shows</a>
+        <a href="#checkin">7. Check-in/Check-out & House Rules</a>
+        <a href="#deposit">8. Damage Deposit</a>
+        <a href="#vehicles">9. Vehicles & Guides</a>
+        <a href="#reviews">10. Reviews & Content</a>
+        <a href="#offers">11. Offers & Vouchers</a>
+        <a href="#liability">12. Liability</a>
+        <a href="#force">13. Force Majeure</a>
+        <a href="#law">14. Governing Law & Disputes</a>
+        <a href="#contact">15. Contact</a>
+      </aside>
+
+      <!-- Terms -->
+      <article class="tm-card">
+        <section id="intro">
+          <h2>1. Introduction</h2>
+          <p>These Terms & Conditions (“Terms”) govern your use of the Villa Marevia website and services including villa bookings, vehicles, guides, and related experiences (“Services”). By making a reservation or using the site, you agree to these Terms.</p>
+          <p class="muted">This template is informational; adapt with your legal advisor as needed.</p>
+        </section>
+
+        <section id="booking">
+          <h2>2. Booking & Contract</h2>
+          <ul>
+            <li>A booking is confirmed when you receive a written confirmation (email/portal) from us.</li>
+            <li>The person making the booking (“Lead Guest”) must be 18+ and is responsible for all members of the party.</li>
+            <li>The contract forms between Villa Marevia and the Lead Guest for the stated dates, villa, and any add-ons.</li>
+          </ul>
+        </section>
+
+        <section id="pricing">
+          <h2>3. Pricing & Currency (<span class="tag">LKR</span>)</h2>
+          <ul>
+            <li>All amounts are quoted and payable in <strong>Sri Lankan Rupees (LKR)</strong> unless explicitly noted.</li>
+            <li>Displayed totals include nightly rate plus applicable taxes/levies and any selected add-ons (e.g., vehicles/guides). Any security deposit is shown separately.</li>
+            <li>Where third-party exchange rates are shown for reference, the final amount charged is in LKR.</li>
+          </ul>
+        </section>
+
+        <section id="payments">
+          <h2>4. Payments</h2>
+          <ul>
+            <li>We accept the payment methods shown at checkout. Payment processing is handled by a PCI-compliant provider; we do not store full card details.</li>
+            <li>Unless stated otherwise, a deposit may be charged at booking and the balance due by the date indicated on your confirmation.</li>
+            <li>Failure to pay on time may result in automatic cancellation and re-release of dates.</li>
+          </ul>
+        </section>
+
+        <section id="cancellations">
+          <h2>5. Cancellations & Refunds</h2>
+          <ul>
+            <li>Free cancellation window and refund percentages are displayed during checkout and on your confirmation.</li>
+            <li>After the free period, cancellation fees may apply up to 100% of the booking value.</li>
+            <li>No-shows are treated as cancellations after arrival date/time and are non-refundable unless required by law.</li>
+          </ul>
+        </section>
+
+        <section id="changes">
+          <h2>6. Changes & No-shows</h2>
+          <ul>
+            <li>Date or guest changes are subject to availability, price differences, and change fees (if any).</li>
+            <li>Where a villa becomes unavailable due to circumstances beyond our control, we may offer an alternative of similar standard or a refund of amounts paid for the unused nights.</li>
+          </ul>
+        </section>
+
+        <section id="checkin">
+          <h2>7. Check-in/Check-out & House Rules</h2>
+          <ul>
+            <li>Standard check-in and check-out times are shown on your confirmation. Early/late requests may incur additional LKR charges.</li>
+            <li>Only registered guests may stay overnight. Parties, events, or commercial shoots require prior written approval.</li>
+            <li>Please respect noise, smoking, and pet policies stated for each villa.</li>
+          </ul>
+        </section>
+
+        <section id="deposit">
+          <h2>8. Damage Deposit</h2>
+          <ul>
+            <li>A refundable damage deposit (held in LKR) may be required. It is released after check-out subject to inspection.</li>
+            <li>Costs for damage, missing items, deep cleaning, or rule breaches may be deducted. Receipts/estimates are provided where applicable.</li>
+          </ul>
+        </section>
+
+        <section id="vehicles">
+          <h2>9. Vehicles & Guides</h2>
+          <ul>
+            <li>Vehicles and guides can be booked as add-ons. Schedules are subject to availability and operational conditions.</li>
+            <li>Driver/guide hours, capacity, and route limitations apply. Overtime or special routes may incur extra charges in LKR.</li>
+            <li>Safety instructions from drivers/guides must be followed. We may substitute a comparable vehicle/guide when necessary.</li>
+          </ul>
+        </section>
+
+        <section id="reviews">
+          <h2>10. Reviews & Content</h2>
+          <ul>
+            <li>By posting reviews or media, you grant us a non-exclusive right to display and use that content on our site and marketing channels.</li>
+            <li>We may moderate or remove content that is unlawful, misleading, offensive, or violates others’ rights.</li>
+          </ul>
+        </section>
+
+        <section id="offers">
+          <h2>11. Offers & Vouchers</h2>
+          <ul>
+            <li>Promotions are applied to the base rate unless specified. Codes cannot be combined unless stated.</li>
+            <li>Validity periods, blackout dates, and minimum-stay rules apply. Discounts and voucher values are in <strong>LKR</strong>.</li>
+          </ul>
+        </section>
+
+        <section id="liability">
+          <h2>12. Liability</h2>
+          <ul>
+            <li>To the extent permitted by law, we are not liable for indirect or consequential losses. Our aggregate liability is limited to amounts paid for the affected portion of your booking.</li>
+            <li>You are responsible for your personal belongings and compliance with local laws and villa rules.</li>
+          </ul>
+        </section>
+
+        <section id="force">
+          <h2>13. Force Majeure</h2>
+          <p>We are not responsible for failure to perform due to events beyond our reasonable control (e.g., natural disasters, utility outages, strikes, government actions). In such cases we will work with you on reasonable alternatives or refunds where applicable.</p>
+        </section>
+
+        <section id="law">
+          <h2>14. Governing Law & Disputes</h2>
+          <p>These Terms are governed by the laws of <strong>Sri Lanka</strong>. Courts of Sri Lanka shall have exclusive jurisdiction, subject to any mandatory consumer laws that apply.</p>
+        </section>
+
+        <section id="contact">
+          <h2>15. Contact</h2>
+          <p>Email: <a href="mailto:hello@marevia.example">hello@marevia.example</a> · Phone: <a href="tel:+94770000000">+94 77 000 0000</a></p>
+          <p>Address: Villa Marevia, South Coast, Sri Lanka</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html" aria-current="page">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  
+</body>
+</html>

@@ -1,0 +1,14 @@
+=== EMAIL READY TO SEND ===
+To: raviruban101@gmail.com
+Subject: Booking Confirmation - VM202510130973 - Villa Marevia
+Time: 2025-10-13 07:11:54
+Message Length: 3357 characters
+========================
+
+=== EMAIL READY TO SEND ===
+To: admin@villamarevia.com
+Subject: New Booking Received - VM202510130973
+Time: 2025-10-13 07:11:54
+Message Length: 1099 characters
+========================
+

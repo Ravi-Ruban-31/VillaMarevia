@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Surf Lessons - Villa Marevia Experiences</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.experience-page { background:#ffffff; }
+
+    /* Hero */
+    .xp-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with a banner */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 42px 0 26px;
+    }
+    .crumbs{ font-size:.95rem; color:#6b7280; margin-bottom:6px; }
+    .crumbs a{ color:#0ea5e9; text-decoration:none; }
+    .xp-title{ margin:0; font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+    .xp-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .tag{
+      display:inline-flex; align-items:center; gap:6px;
+      background:#ecfeff; border:1px solid #bae6fd; color:#0c4a6e;
+      font-weight:800; border-radius:999px; padding:6px 10px; font-size:.9rem;
+    }
+
+    /* Layout */
+    .xp-wrap{ padding: 20px 0 34px; }
+    .xp-grid{ display:grid; grid-template-columns:1.4fr .86fr; gap:18px; }
+    @media (max-width: 1100px){ .xp-grid{ grid-template-columns:1fr; } }
+
+    /* Gallery (3 photos) */
+    .gallery{
+      border:1px solid #e5e7eb; border-radius:16px; overflow:hidden; background:#fff;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+      padding:10px;
+      display:grid; gap:10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .gallery img{
+      width:100%; aspect-ratio: 4/3; object-fit:cover; display:block; border-radius:12px;
+      background:#e5e7eb;
+    }
+    @media (max-width: 900px){ .gallery{ grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px){ .gallery{ grid-template-columns: 1fr; } }
+
+    /* Cards & bits */
+    .card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:14px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .card h2{ margin:6px 0 10px; font-size:1.25rem; }
+    .muted{ color:#6b7280; font-size:.93rem; }
+    .list-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; }
+    @media (max-width: 640px){ .list-grid{ grid-template-columns:1fr; } }
+    .check{ display:flex; gap:10px; align-items:flex-start; }
+    .check::before{
+      content:"✓"; display:inline-flex; width:22px; height:22px; border-radius:999px;
+      align-items:center; justify-content:center; border:1px solid #bae6fd; background:#ecfeff; color:#0c4a6e; font-weight:800;
+      flex:0 0 22px; margin-top:2px;
+    }
+
+    /* Booking sidebar */
+    .booking{ position: sticky; top: calc(var(--header-h) + 10px); display:grid; gap:10px; }
+    .price{ font-weight:800; font-size:1.15rem; }
+    .divider{ border-top:1px solid #e5e7eb; margin:6px 0; }
+    .field{ display:grid; gap:6px; }
+    .field label{ font-weight:600; color:#374151; }
+    .field input, .field select, .field textarea{
+      padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#111827;
+      transition: border-color .15s ease, box-shadow .15s ease; min-height:44px;
+    }
+    .field textarea{ min-height:92px; resize:vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:#0ea5e9; box-shadow:0 0 0 4px rgba(14,165,233,.15); }
+    .pill{ display:inline-block; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:4px 10px; font-size:.85rem; font-weight:700; }
+
+    .tiny{ font-size:.9rem; color:#6b7280; }
+    .inline-badges{ display:flex; gap:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body class="experience-page">
+
+  <!-- Header (reuse your header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.php#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.php#villas">Villas</a></li>
+            <li><a href="index.php#vehicles">Vehicles</a></li>
+            <li><a href="index.php#guides">Guides</a></li>
+            <li><a href="index.php#experiences">Experiences</a></li>
+            <li><a href="index.php#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-primary" id="bookNow" href="package.php">Build your package</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="xp-hero">
+    <div class="container">
+      <div class="crumbs">
+        <a href="index.php">Home</a> - <a href="index.php#experiences">Experiences</a> - <span>Surf Lessons</span>
+      </div>
+      <h1 class="xp-title">Surf Lessons</h1>
+      <div class="xp-tags inline-badges">
+        <span class="tag">90 min</span>
+        <span class="tag">Instructor included</span>
+        <span class="tag">Beginner friendly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="xp-wrap">
+    <div class="container xp-grid">
+
+      <!-- Left: details -->
+      <div>
+
+        <!-- Gallery -->
+        <section class="gallery" aria-labelledby="photosTitle">
+          <h2 id="photosTitle" class="sr-only">Photos</h2>
+          <img src="Photos/Experiences/Surf Lessons/Instructor teaching stance on the beach.jpg" alt="Instructor teaching stance on the beach" loading="lazy">
+          <img src="Photos/Experiences/Surf Lessons/Beginner catching a small wave.jpg" alt="Beginner catching a small wave" loading="lazy">
+          <img src="Photos/Experiences/Surf Lessons/Smiles and boards at the shoreline.jpg" alt="Smiles and boards at the shoreline" loading="lazy">
+        </section>
+
+        <!-- Overview -->
+        <section class="card" id="overview">
+          <h2>Overview</h2>
+          <p>Learn the basics and catch your first waves with a friendly, certified instructor. We start with a beach briefing, practice pop-ups on the sand, then head out for gentle rides.</p>
+          <div class="inline-badges" style="margin-top:8px;">
+            <span class="pill">Safety first</span>
+            <span class="pill">All ages welcome</span>
+            <span class="pill">Photos on request</span>
+          </div>
+        </section>
+
+        <!-- What is included / What to bring -->
+        <section class="card">
+          <h2>What is included</h2>
+          <div class="list-grid">
+            <div class="check">Certified surf instructor</div>
+            <div class="check">Beach briefing and warm-up</div>
+            <div class="check">In-water coaching</div>
+            <div class="check">Leash and wax</div>
+          </div>
+          <h2 style="margin-top:14px;">What to bring</h2>
+          <ul class="muted" style="margin-left:18px; line-height:1.6;">
+            <li>Swimwear, sunscreen, and water</li>
+            <li>Rash guard if you have one</li>
+            <li>Change of clothes and towel</li>
+          </ul>
+          <p class="tiny">Need a board and rash guard? Choose the equipment option on the right.</p>
+        </section>
+
+        <!-- FAQs (short) -->
+        <section class="card" id="faqs">
+          <h2>FAQs</h2>
+          <p><strong>Do I need to know how to swim</strong>? Basic swimming ability is required for safety.</p>
+          <p><strong>Where do we surf</strong>? We pick the calmest beginner beach based on daily conditions.</p>
+          <p class="muted">More questions? <a href="contact.html">Contact us</a>.</p>
+        </section>
+
+      </div>
+
+      <!-- Right: booking / add to package -->
+      <aside class="booking">
+        <section class="card" aria-labelledby="bookTitle">
+          <h2 id="bookTitle">Plan your lesson</h2>
+          <div class="price">From <strong>LKR 9,500</strong> / person</div>
+          <div class="divider"></div>
+
+          <form id="xpForm" novalidate>
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="time">Start time</label>
+              <input id="time" name="time" type="time" value="09:00" />
+            </div>
+            <div class="field">
+              <label for="level">Level</label>
+              <select id="level" name="level">
+                <option value="beginner" selected>Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guests">Participants</label>
+              <select id="guests" name="guests">
+                <option>1</option><option selected>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="equipment">Equipment</label>
+              <select id="equipment" name="equipment">
+                <option value="no" selected>I have my own</option>
+                <option value="yes">Add board + rash guard (+ LKR 2,000 per person)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="location">Preferred beach</label>
+              <input id="location" name="location" type="text" placeholder="We'll confirm best spot based on conditions" />
+            </div>
+            <div class="field">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" name="notes" placeholder="Heights, confidence level, left/right foot, special needs..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Add to package</button>
+            <p class="tiny" style="margin-top:6px;">You can add a villa, vehicle, and guide on the next step.</p>
+          </form>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page logic: Add to package -> package.html with params (total price computed) -->
+  <script>
+    (function(){
+      const DEST_PAGE = 'package.php';
+      const XP_NAME = 'Surf Lessons';
+      const BASE_PER_PERSON = 9500; // LKR
+      const EQUIP_ADD_PER_PERSON = 2000; // LKR
+
+      function computeTotal() {
+        const guests = Number(document.getElementById('guests')?.value || 1);
+        const equip = document.getElementById('equipment')?.value === 'yes';
+        const base = BASE_PER_PERSON * guests;
+        const add  = equip ? EQUIP_ADD_PER_PERSON * guests : 0;
+        return base + add;
+      }
+
+      function buildParams() {
+        const d  = document.getElementById('date')?.value || '';
+        const t  = document.getElementById('time')?.value || '';
+        const g  = document.getElementById('guests')?.value || '';
+        const lvl= document.getElementById('level')?.value || 'beginner';
+        const eq = document.getElementById('equipment')?.value || 'no';
+        const loc= document.getElementById('location')?.value.trim() || '';
+        const n  = document.getElementById('notes')?.value.trim() || '';
+        const total = computeTotal();
+
+        const qs = new URLSearchParams();
+        qs.set('experience', XP_NAME);
+        qs.set('expPrice', total); // total price based on participants and equipment
+        if (d)  qs.set('expDate', d);
+        if (t)  qs.set('expTime', t);
+        if (g)  qs.set('expGuests', g);
+        qs.set('expLevel', lvl);
+        qs.set('expEquipment', eq);
+        if (loc) qs.set('expLocation', loc);
+        if (n)  qs.set('expNotes', n);
+        qs.set('apply','1');
+        return qs;
+      }
+
+      // Prefill from last XP selections if available
+      (function prefill(){
+        try {
+          const last = JSON.parse(localStorage.getItem('vm_last_xp') || '{}');
+          if (last.expDate)   document.getElementById('date').value = last.expDate;
+          if (last.expTime)   document.getElementById('time').value = last.expTime;
+          if (last.expGuests) document.getElementById('guests').value = last.expGuests;
+          if (last.expLevel)  document.getElementById('level').value = last.expLevel;
+          if (last.expEquipment) document.getElementById('equipment').value = last.expEquipment;
+          if (last.expLocation)  document.getElementById('location').value = last.expLocation;
+        } catch {}
+      })();
+
+      // Form submit
+      document.getElementById('xpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const qs = buildParams();
+        try { 
+          localStorage.setItem('vm_last_xp', JSON.stringify({
+            expDate: qs.get('expDate'), expTime: qs.get('expTime'),
+            expGuests: qs.get('expGuests'), expLevel: qs.get('expLevel'),
+            expEquipment: qs.get('expEquipment'), expLocation: qs.get('expLocation')
+          })); 
+        } catch {}
+        location.href = `${DEST_PAGE}?${qs.toString()}`;
+      });
+
+      // Header CTA mirrors current form values
+      (function wireHeaderCTA(){
+        const btns = Array.from(document.querySelectorAll('#bookNow, .js-buildpkg, [data-buildpkg]'));
+        if (!btns.length) return;
+        function update(){ const url = `${DEST_PAGE}?${buildParams().toString()}`; btns.forEach(b => b.setAttribute('href', url)); }
+        ['input','change'].forEach(evt => {
+          ['date','time','level','guests','equipment','location','notes'].forEach(id=>{
+            document.getElementById(id).addEventListener(evt, update);
+          });
+        });
+        update();
+      })();
+    })();
+  </script>
+</body>
+</html>

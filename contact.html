@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us — Villa Marevia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.contact-page { background:#ffffff; }
+
+    .c-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with your banner image */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 44px 0 30px;
+    }
+    .c-hero h1{ margin:0 0 6px; font-size:clamp(1.7rem,2.6vw,2.3rem); }
+    .c-hero p{ color:#4b5563; margin:0; }
+
+    .c-wrap{ padding: 22px 0 40px; display:grid; gap:18px; }
+    .grid{
+      display:grid; grid-template-columns: 1.2fr 1fr; gap:18px;
+    }
+    @media (max-width: 980px){ .grid{ grid-template-columns: 1fr; } }
+
+    .card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .card-h{ padding:14px; border-bottom:1px solid #e5e7eb; background:linear-gradient(180deg,#fff,#f8fafc); }
+    .card-b{ padding:14px; display:grid; gap:12px; }
+
+    /* Form */
+    .two{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:720px){ .two{ grid-template-columns:1fr; } }
+    .field{ display:grid; gap:6px; }
+    .field label{ font-weight:600; color:#374151; }
+    .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select {
+      height:44px; padding:0 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#111827;
+      transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    .field textarea{
+      min-height:140px; padding:12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#111827;
+      transition:border-color .15s ease, box-shadow .15s ease; resize:vertical;
+    }
+    .field :is(input,select,textarea):focus{
+      outline:none; border-color: var(--accent,#0ea5e9); box-shadow:0 0 0 4px rgba(14,165,233,.15);
+    }
+    .muted{ color:#6b7280; font-size:.92rem; }
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+    .actions .btn{ height:44px; padding:0 14px; }
+
+    /* Contact cards */
+    .contact-cards{ display:grid; gap:12px; }
+    .cc{
+      border:1px solid #e5e7eb; border-radius:14px; padding:12px; background:#fff;
+      display:grid; gap:6px;
+    }
+    .cc strong{ font-size:1.05rem; }
+    .cc a{ color: var(--accent,#0ea5e9); text-decoration:none; }
+    .cc a:hover{ text-decoration:underline; }
+
+    .map{
+      border:1px solid #e5e7eb; border-radius:16px; overflow:hidden;
+      aspect-ratio: 16/9; background:#e5e7eb;
+    }
+
+    .success{
+      display:none; background:#f0fdf4; border:1px solid #bbf7d0; color:#065f46;
+      border-radius:12px; padding:12px; margin-top:6px; font-weight:600;
+    }
+    .success.show{ display:block; }
+    .error{
+      display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c;
+      border-radius:12px; padding:12px; margin-top:6px;
+    }
+    .error.show{ display:block; }
+
+    .sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+</head>
+<body class="contact-page">
+
+  <!-- Header (reuse your responsive header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.php#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.php#villas">Villas</a></li>
+            <li><a href="index.php#vehicles">Vehicles</a></li>
+            <li><a href="index.php#guides">Guides</a></li>
+            <li><a href="index.php#experiences">Experiences</a></li>
+            <li><a href="index.php#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-outline" href="/signin">Sign in</a>
+            <a class="btn btn-primary" href="index.php#hero">Book now</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="c-hero">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Questions, special requests, or group bookings? We’re here to help.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="c-wrap">
+    <div class="container grid">
+
+      <!-- Form -->
+      <form id="contactForm" class="card" action="/contact" method="post" novalidate>
+        <div class="card-h"><h2>Send us a message</h2></div>
+        <div class="card-b">
+          <div class="two">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="phone">Phone <span class="muted">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="+94 77 000 0000">
+            </div>
+            <div class="field">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic" required>
+                <option value="" selected disabled>Select a topic</option>
+                <option>Booking question</option>
+                <option>Availability & prices</option>
+                <option>Vehicle / guide</option>
+                <option>Special request</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <!-- Mail app fallback (replace email + text as needed) -->
+            <a id="mailtoBtn" class="btn btn-outline" href="mailto:hello@marevia.example?subject=Inquiry&body=">Send via email app</a>
+          </div>
+
+          <div id="success" class="success" role="status" aria-live="polite">
+            Thanks! We’ve received your message and will get back to you shortly.
+          </div>
+          <div id="error" class="error" role="alert">
+            Please fill name, email, topic, and message.
+          </div>
+        </div>
+      </form>
+
+      <!-- Contact cards & map -->
+      <aside class="card">
+        <div class="card-h"><h2>Reach us directly</h2></div>
+        <div class="card-b contact-cards">
+          <div class="cc">
+            <strong>Email</strong>
+            <!-- Replace with your real email -->
+            <a href="mailto:hello@marevia.example">hello@marevia.example</a>
+          </div>
+          <div class="cc">
+            <strong>Phone / WhatsApp</strong>
+            <!-- Replace with your real numbers -->
+            <a href="tel:+94770000000">+94 77 000 0000</a> ·
+            <a href="https://wa.me/94XXXXXXXXX" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+          <div class="cc">
+            <strong>Office hours</strong>
+            9:00–18:00 (GMT+5:30), Mon–Sat
+          </div>
+          <div class="cc">
+            <strong>Find us</strong>
+            <span>Villa Marevia, South Coast, Sri Lanka</span>
+            <a href="index.html#getting-here">See “Map & Getting Here” →</a>
+          </div>
+          <div class="map">
+            <!-- Replace src with your Google Maps embed link -->
+            <iframe
+              title="Map"
+              width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb="
+            ></iframe>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/cookies">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <!-- Contact us in footer wired here too -->
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tiny handler: validate + mailto prefill (no backend) -->
+  <script>
+    (function () {
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('success');
+      const error = document.getElementById('error');
+      const mailtoBtn = document.getElementById('mailtoBtn');
+
+      // Prefill "topic" from ?topic=...
+      const params = new URLSearchParams(location.search);
+      const t = params.get('topic');
+      if (t) {
+        const sel = document.getElementById('topic');
+        Array.from(sel.options).forEach(o => { if (o.text.toLowerCase() === t.toLowerCase()) sel.value = o.text; });
+      }
+
+      function updateMailto() {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const topic = document.getElementById('topic').value;
+        const msg = document.getElementById('message').value.trim();
+
+        const to = 'hello@marevia.example'; // TODO: replace with your actual inbox
+        const subject = encodeURIComponent(`[Contact] ${topic || 'General inquiry'} — ${name || 'Guest'}`);
+        const body = encodeURIComponent(`${msg}\n\n— ${name}\n${email}`);
+        mailtoBtn.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      }
+
+      ['input','change','keyup'].forEach(evt => {
+        form.addEventListener(evt, updateMailto, true);
+      });
+      updateMailto();
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const required = ['name','email','topic','message'];
+        const missing = required.some(id => !document.getElementById(id).value.trim());
+
+        if (missing) {
+          error.classList.add('show');
+          success.classList.remove('show');
+          return;
+        }
+        // Pretend submit succeeded
+        error.classList.remove('show');
+        success.classList.add('show');
+        form.reset();
+        updateMailto();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Close mobile menu if using checkbox nav
+      const toggle = document.getElementById('nav-toggle');
+      document.querySelectorAll('.nav-menu a').forEach(a => {
+        a.addEventListener('click', () => { if (toggle) toggle.checked = false; });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lagoon House — Villa Marevia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.villa-page { background:#ffffff; }
+
+    /* Hero */
+    .villa-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with your banner image */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 42px 0 26px;
+    }
+    .crumbs{ font-size:.95rem; color:#6b7280; margin-bottom:6px; }
+    .crumbs a{ color:#0ea5e9; text-decoration:none; }
+    .villa-title{ margin:0; font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+    .villa-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .tag{
+      display:inline-flex; align-items:center; gap:6px;
+      background:#ecfeff; border:1px solid #bae6fd; color:#0c4a6e;
+      font-weight:800; border-radius:999px; padding:6px 10px; font-size:.9rem;
+    }
+
+    /* Layout */
+    .villa-wrap{ padding: 20px 0 34px; }
+    .villa-grid{ display:grid; grid-template-columns:1.4fr .86fr; gap:18px; }
+    @media (max-width: 1100px){ .villa-grid{ grid-template-columns:1fr; } }
+
+    /* Gallery (3 photos) */
+    .gallery{
+      border:1px solid #e5e7eb; border-radius:16px; overflow:hidden; background:#fff;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+      padding:10px;
+      display:grid; gap:10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .gallery img{
+      width:100%; aspect-ratio: 4/3; object-fit:cover; display:block; border-radius:12px;
+      background:#e5e7eb;
+    }
+    @media (max-width: 900px){ .gallery{ grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px){ .gallery{ grid-template-columns: 1fr; } }
+
+    /* Cards */
+    .card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:14px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .card h2{ margin:6px 0 10px; font-size:1.25rem; }
+    .amenities{ columns: 2; column-gap: 18px; }
+    @media (max-width: 640px){ .amenities{ columns: 1; } }
+    .amenities li{ break-inside: avoid; margin:6px 0; }
+    .muted{ color:#6b7280; font-size:.93rem; }
+
+    /* Booking sidebar */
+    .booking{ position: sticky; top: calc(var(--header-h) + 10px); display:grid; gap:10px; }
+    .price{ font-weight:800; font-size:1.15rem; }
+    .divider{ border-top:1px solid #e5e7eb; margin:6px 0; }
+    .field{ display:grid; gap:6px; }
+    .field label{ font-weight:600; color:#374151; }
+    .field input, .field select{
+      height:44px; padding:0 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#111827;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .field input:focus, .field select:focus{ outline:none; border-color:#0ea5e9; box-shadow:0 0 0 4px rgba(14,165,233,.15); }
+    .pill{ display:inline-block; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:4px 10px; font-size:.85rem; font-weight:700; }
+
+    /* Rates table */
+    .rate-table{ width:100%; border-collapse: collapse; }
+    .rate-table th, .rate-table td{ padding:10px; border-bottom:1px solid #e5e7eb; text-align:left; }
+    .rate-table th{ background:#f8fafc; font-weight:800; }
+  </style>
+</head>
+<body class="villa-page">
+
+  <!-- Header (reuse your header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.php#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.php#villas">Villas</a></li>
+            <li><a href="index.php#vehicles">Vehicles</a></li>
+            <li><a href="index.php#guides">Guides</a></li>
+            <li><a href="index.php#experiences">Experiences</a></li>
+            <li><a href="index.php#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-primary" id="bookNow" href="package.php">Book now</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="villa-hero">
+    <div class="container">
+      <div class="crumbs">
+        <a href="index.php">Home</a> › <a href="villas.php">Villas</a> › <span>Lagoon House</span>
+      </div>
+      <h1 class="villa-title">Lagoon House</h1>
+      <div class="villa-tags">
+        <span class="tag">Sleeps 5</span>
+        <span class="tag">2 Bedrooms</span>
+        <span class="tag">2 Bathrooms</span>
+        <span class="tag">Lagoon-facing deck</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="villa-wrap">
+    <div class="container villa-grid">
+
+      <!-- Left: simple detail -->
+      <div>
+
+        <!-- Gallery (3 photos) -->
+        <section class="gallery" aria-labelledby="photosTitle">
+          <h2 id="photosTitle" class="sr-only">Photos</h2>
+          <img src="Photos/Featured Villas/Lagoon House/Deck overlooking calm lagoon waters.jpg" alt="Deck overlooking calm lagoon waters" loading="lazy">
+          <img src="Photos/Featured Villas/Lagoon House/Bright bedroom with lagoon view.jpg" alt="Bright bedroom with lagoon view" loading="lazy">
+          <img src="Photos/Featured Villas/Lagoon House/Open-plan living with natural light.jpg" alt="Open-plan living with natural light" loading="lazy">
+        </section>
+
+        <!-- Overview -->
+        <section class="card" id="overview">
+          <h2>Overview</h2>
+          <p><strong>Lagoon House</strong> brings the water to your doorstep—quiet mornings on the deck, soft breezes through the living room, and easy access to paddle spots and sunset walks.</p>
+          <p class="muted">Close to cafés, markets, and family-friendly beaches.</p>
+        </section>
+
+        <!-- Amenities -->
+        <section class="card" id="amenities">
+          <h2>Amenities</h2>
+          <ul class="amenities">
+            <li>Lagoon-view deck</li>
+            <li>Equipped kitchen</li>
+            <li>Air conditioning & fans</li>
+            <li>Fast Wi-Fi</li>
+            <li>Smart TV</li>
+            <li>Daily housekeeping</li>
+            <li>Laundry (washer)</li>
+            <li>Outdoor dining</li>
+            <li>Parking for 1–2 vehicles</li>
+            <li>Breakfast on request</li>
+          </ul>
+        </section>
+
+        <!-- Rates (LKR) -->
+        <section class="card" id="rates">
+          <h2>Rates (LKR)</h2>
+          <div style="overflow:auto;">
+            <table class="rate-table" aria-label="Rate seasons">
+              <thead>
+                <tr><th>Season</th><th>Dates</th><th>Nightly from</th><th>Min stay</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Standard</td><td>May–Nov</td><td><strong>LKR 44,500</strong></td><td>2 nights</td></tr>
+                <tr><td>Peak</td><td>Dec–Apr</td><td><strong>LKR 59,000</strong></td><td>3 nights</td></tr>
+                <tr><td>Festive</td><td>Dec 20–Jan 10</td><td><strong>LKR 72,000</strong></td><td>4 nights</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">Final price at checkout includes taxes/fees and any add-ons (vehicles/guides).</p>
+        </section>
+
+        <!-- Policies -->
+        <section class="card" id="policies">
+          <h2>Policies</h2>
+          <p><span class="pill">Check-in</span> 2:00 PM · <span class="pill">Check-out</span> 11:00 AM</p>
+          <p><strong>Cancellation:</strong> Free within 48h of booking if arrival is ≥14 days away; seasonal fees thereafter.</p>
+          <p><strong>House rules:</strong> No parties. Pets on request. Smoking outdoors only. A refundable damage deposit (LKR) may be held.</p>
+        </section>
+
+      </div>
+
+      <!-- Right: booking (auto carries to package.html) -->
+      <aside class="booking">
+        <section class="card" aria-labelledby="bookTitle">
+          <h2 id="bookTitle">Plan your stay</h2>
+          <div class="price">From <strong>LKR 44,500</strong> / night</div>
+          <div class="divider"></div>
+
+          <form id="villaBookForm" novalidate>
+            <div class="field">
+              <label for="checkin">Check-in</label>
+              <input id="checkin" name="checkin" type="date" required />
+            </div>
+            <div class="field">
+              <label for="checkout">Check-out</label>
+              <input id="checkout" name="checkout" type="date" required />
+            </div>
+            <div class="field">
+              <label for="guests">Guests</label>
+              <select id="guests" name="guests">
+                <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="offer">Promo / Offer code <span class="muted">(optional)</span></label>
+              <input id="offer" name="offer" type="text" placeholder="e.g., EARLY15" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Book now</button>
+            <p class="muted" style="margin-top:6px;">Add a vehicle or a guide on the next step.</p>
+          </form>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page logic: Book now → package.html with params -->
+  <script>
+    (function(){
+      const DEST_PAGE = 'package.php';  // change later if you rename
+      const VILLA = 'Lagoon House';
+
+      function buildParams() {
+        const ci = document.getElementById('checkin')?.value || '';
+        const co = document.getElementById('checkout')?.value || '';
+        const g  = document.getElementById('guests')?.value || '';
+        const offer = document.getElementById('offer')?.value.trim() || '';
+
+        const p = new URLSearchParams();
+        if (ci) p.set('checkin', ci);
+        if (co) p.set('checkout', co);
+        if (g)  p.set('guests', g);
+        p.set('villa', VILLA);
+        if (offer) p.set('offer', offer);
+        p.set('apply','1');
+        return p;
+      }
+
+      // Prefill from query or last search
+      (function prefill(){
+        const q = new URLSearchParams(location.search);
+        const ci = q.get('checkin'), co = q.get('checkout'), gs = q.get('guests'), off = q.get('offer');
+        if (ci) document.getElementById('checkin').value = ci;
+        if (co) document.getElementById('checkout').value = co;
+        if (gs) document.getElementById('guests').value = gs;
+        if (off) document.getElementById('offer').value = off;
+        if (!ci && !co) {
+          try {
+            const last = JSON.parse(localStorage.getItem('vm_last_search') || '{}');
+            if (last.checkin)  document.getElementById('checkin').value = last.checkin;
+            if (last.checkout) document.getElementById('checkout').value = last.checkout;
+            if (last.guests)   document.getElementById('guests').value = last.guests;
+          } catch {}
+        }
+      })();
+
+      // Form submit
+      document.getElementById('villaBookForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = buildParams();
+        try { localStorage.setItem('vm_last_search', JSON.stringify({
+          mode:'villas', checkin:p.get('checkin'), checkout:p.get('checkout'), guests:p.get('guests')
+        })); } catch {}
+        location.href = `${DEST_PAGE}?${p.toString()}`;
+      });
+
+      // Header "Book now" mirrors form values live
+      (function wireHeaderBookNow(){
+        const btns = Array.from(document.querySelectorAll('#bookNow, .js-booknow, [data-booknow]'));
+        if (!btns.length) return;
+        function update(){ const url = `${DEST_PAGE}?${buildParams().toString()}`; btns.forEach(b => b.setAttribute('href', url)); }
+        ['input','change'].forEach(evt => {
+          document.getElementById('checkin').addEventListener(evt, update);
+          document.getElementById('checkout').addEventListener(evt, update);
+          document.getElementById('guests').addEventListener(evt, update);
+          document.getElementById('offer').addEventListener(evt, update);
+        });
+        update();
+      })();
+    })();
+  </script>
+</body>
+</html>

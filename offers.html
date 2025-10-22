@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offers — Villa Marevia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.offers-page { background:#ffffff; }
+
+    .of-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with your banner image */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 44px 0 30px;
+    }
+    .of-hero h1{ margin:0 0 6px; font-size:clamp(1.7rem,2.6vw,2.3rem); }
+    .of-hero p{ color:#4b5563; margin:0; }
+
+    .offers-wrap{ padding: 22px 0 40px; display:grid; gap:18px; }
+    .offer-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap:16px;
+    }
+    .offer-card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; overflow:hidden;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+      display:grid; grid-template-rows:auto 1fr auto;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .offer-card:hover{ transform: translateY(-2px); border-color:#d1d5db; box-shadow:0 16px 36px rgba(0,0,0,.1); }
+
+    .offer-media{ aspect-ratio: 16/9; background:#e5e7eb; }
+    .offer-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .offer-body{ padding:14px; display:grid; gap:10px; }
+    .offer-title{ margin:0; font-size:1.1rem; }
+    .offer-badge{
+      display:inline-flex; align-items:center; gap:6px;
+      background:#ecfeff; border:1px solid #bae6fd; color:#0c4a6e;
+      font-weight:800; border-radius:999px; padding:6px 10px; font-size:.9rem;
+    }
+    .offer-meta{ color:#6b7280; font-size:.95rem; }
+    .offer-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+    .offer-tags span{ background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:6px 10px; font-size:.85rem; }
+
+    .offer-actions{
+      padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px;
+      border-top:1px solid #e5e7eb; background:linear-gradient(180deg,#fff,#f8fafc);
+    }
+    .validity{ color:#374151; font-weight:700; font-size:.95rem; }
+    .small-muted{ color:#6b7280; font-size:.9rem; }
+
+    .terms{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:14px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .terms h3{ margin:0 0 8px; }
+    .terms ul{ margin:0; padding-left:18px; }
+  </style>
+</head>
+<body class="offers-page">
+
+  <!-- Header (reuse your responsive header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.php#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.php#villas">Villas</a></li>
+            <li><a href="index.php#vehicles">Vehicles</a></li>
+            <li><a href="index.php#guides">Guides</a></li>
+            <li><a href="index.php#experiences">Experiences</a></li>
+            <li><a href="index.php#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <button class="btn btn-outline" id="openSignIn" type="button">Sign in</button>
+            <button class="btn btn-outline" id="openSignUp" type="button">Sign up</button>
+            <a class="btn btn-primary" href="index.php#hero">Book now</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page hero -->
+  <section class="of-hero">
+    <div class="container">
+      <h1>Current Offers</h1>
+      <p>Save on stays, transfers, and guided experiences at Marevia.</p>
+    </div>
+  </section>
+
+  <!-- Offers grid -->
+  <main class="offers-wrap">
+    <div class="container">
+      <div class="offer-grid">
+
+        <!-- Offer 1 -->
+        <article class="offer-card">
+          <div class="offer-media">
+            <img src="Photos/Offers/Ocean-view villa terrace at sunset.jpg" alt="Ocean-view villa terrace at sunset" loading="lazy">
+          </div>
+          <div class="offer-body">
+            <span class="offer-badge">Stay 3, Pay 2</span>
+            <h2 class="offer-title">Get a free night on 3-night stays</h2>
+            <p class="offer-meta">Applicable on selected villas. Blackout dates apply.</p>
+            <div class="offer-tags">
+              <span>Breakfast included</span><span>Flexible dates</span><span>Free reschedule once</span>
+            </div>
+          </div>
+          <div class="offer-actions">
+            <div>
+              <div class="validity">Valid until Dec 20, 2025</div>
+              <div class="small-muted">Code: <strong>STAY3PAY2</strong></div>
+            </div>
+            <a href="package.html?offer=STAY3PAY2" class="btn btn-primary">Apply in package</a>
+          </div>
+        </article>
+
+        <!-- Offer 2 -->
+        <article class="offer-card">
+          <div class="offer-media">
+            <img src="Photos/Offers/Sunlit bedroom with balcony.jpg" alt="Sunlit bedroom with balcony" loading="lazy">
+          </div>
+          <div class="offer-body">
+            <span class="offer-badge">Early Bird -15%</span>
+            <h2 class="offer-title">Book 30+ days in advance & save 15%</h2>
+            <p class="offer-meta">Full prepay; free cancellation within 48h.</p>
+            <div class="offer-tags">
+              <span>Best rate</span><span>Change once free</span>
+            </div>
+          </div>
+          <div class="offer-actions">
+            <div>
+              <div class="validity">Valid year-round</div>
+              <div class="small-muted">Code: <strong>EARLY15</strong></div>
+            </div>
+            <a href="package.php?offer=EARLY15" class="btn btn-primary">Apply in package</a>
+          </div>
+        </article>
+
+        <!-- Offer 3 -->
+        <article class="offer-card">
+          <div class="offer-media">
+            <img src="Photos/Offers/Private pool with palm trees.jpg" alt="Private pool with palm trees" loading="lazy">
+          </div>
+          <div class="offer-body">
+            <span class="offer-badge">Last Minute -10%</span>
+            <h2 class="offer-title">Traveling soon? Save 10% on next 14 days</h2>
+            <p class="offer-meta">Non-refundable; dates can’t be moved.</p>
+            <div class="offer-tags">
+              <span>Instant confirmation</span><span>Limited inventory</span>
+            </div>
+          </div>
+          <div class="offer-actions">
+            <div>
+              <div class="validity">Rolling window</div>
+              <div class="small-muted">Code: <strong>LAST10</strong></div>
+            </div>
+            <a href="package.php?offer=LAST10" class="btn btn-primary">Apply in package</a>
+          </div>
+        </article>
+
+        <!-- Offer 4 -->
+        <article class="offer-card">
+          <div class="offer-media">
+            <img src="Photos/Offers/Airport pickup vehicle at curbside.jpg" alt="Airport pickup vehicle at curbside" loading="lazy">
+          </div>
+          <div class="offer-body">
+            <span class="offer-badge">Free Transfer</span>
+            <h2 class="offer-title">Complimentary airport pickup on 5+ nights</h2>
+            <p class="offer-meta">One-way private transfer for up to 4 guests.</p>
+            <div class="offer-tags">
+              <span>Arrival only</span><span>On selected villas</span>
+            </div>
+          </div>
+          <div class="offer-actions">
+            <div>
+              <div class="validity">Valid until Mar 31, 2026</div>
+              <div class="small-muted">Code: <strong>FREETRANSFER</strong></div>
+            </div>
+            <a href="package.php?offer=FREETRANSFER" class="btn btn-primary">Apply in package</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Terms -->
+      <section class="terms" aria-labelledby="offerTerms">
+        <h3 id="offerTerms">Offer terms</h3>
+        <ul>
+          <li>Offers apply to base nightly rate unless stated otherwise; taxes/fees not included.</li>
+          <li>Blackout dates and minimum-stay rules may apply and are shown at checkout.</li>
+          <li>Only one offer can be applied per booking unless stated otherwise.</li>
+          <li>Codes are entered automatically when you use “Apply in package”.</li>
+          <li>Availability is limited and can change until booking is confirmed.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer (reuse yours) -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/cookies">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- (Optional) If you already added Sign-in/Sign-up modals on index.html and want them here too, include those components or link to sign-in page -->
+</body>
+</html>

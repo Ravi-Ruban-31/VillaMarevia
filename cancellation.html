@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cancellation - Villa Marevia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id]{ scroll-margin-top: calc(var(--header-h) + 10px); }
+    body{ background:#ffffff; }
+
+    /* Hero */
+    .pol-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg,#fff,#f8fafc),
+        url(' ') center/cover no-repeat; /* replace with your banner if desired */
+      border-bottom:1px solid #e5e7eb;
+      padding:42px 0 26px;
+    }
+    .crumbs{ font-size:.95rem; color:#6b7280; margin-bottom:6px; }
+    .crumbs a{ color:#0ea5e9; text-decoration:none; }
+    .pol-title{ margin:0; font-size:clamp(1.6rem,3.2vw,2.2rem); }
+
+    /* Layout */
+    .pol-wrap{ padding:20px 0 36px; }
+    .pol-grid{ display:grid; grid-template-columns:1.2fr .8fr; gap:18px; }
+    @media (max-width:1100px){ .pol-grid{ grid-template-columns:1fr; } }
+
+    /* Cards */
+    .card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:14px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .card h2{ margin:6px 0 10px; font-size:1.2rem; }
+    .muted{ color:#6b7280; font-size:.93rem; }
+    .pill{ display:inline-block; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:4px 10px; font-size:.85rem; font-weight:700; }
+    .divider{ border-top:1px solid #e5e7eb; margin:10px 0; }
+
+    /* Table */
+    .tbl{ width:100%; border-collapse:collapse; }
+    .tbl th,.tbl td{ padding:10px; border-bottom:1px solid #e5e7eb; text-align:left; vertical-align:top; }
+    .tbl th{ background:#f8fafc; font-weight:800; }
+
+    /* Side box */
+    .side-list{ display:grid; gap:10px; }
+    .line{ display:flex; gap:10px; align-items:flex-start; }
+    .line::before{
+      content:"✓"; display:inline-flex; width:22px; height:22px; border-radius:999px;
+      align-items:center; justify-content:center; border:1px solid #bae6fd; background:#ecfeff; color:#0c4a6e; font-weight:800; flex:0 0 22px; margin-top:2px;
+    }
+    .btn.btn-secondary{ background:#f3f4f6; border:1px solid #e5e7eb; color:#111827; }
+  </style>
+</head>
+<body>
+
+  <!-- Header (reuse your site header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.html#villas">Villas</a></li>
+            <li><a href="index.html#vehicles">Vehicles</a></li>
+            <li><a href="index.html#guides">Guides</a></li>
+            <li><a href="index.html#experiences">Experiences</a></li>
+            <li><a href="index.html#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-primary" href="package.html">Build your package</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="pol-hero">
+    <div class="container">
+      <div class="crumbs"><a href="index.html">Home</a> - <span>Cancellation</span></div>
+      <h1 class="pol-title">Cancellation Policy</h1>
+      <p class="muted" style="margin:6px 0 0;">Updated: 6 Oct 2025</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="pol-wrap">
+    <div class="container pol-grid">
+
+      <!-- Main policy -->
+      <div>
+        <section class="card" id="overview">
+          <h2>Overview</h2>
+          <p>We understand plans can change. The policy below explains when you can cancel, how much is refunded, and how refunds are processed. All amounts are in <strong>LKR</strong>. Processing fees charged by payment providers are non refundable unless required by law.</p>
+        </section>
+
+        <section class="card" id="standard">
+          <h2>Standard cancellations</h2>
+          <table class="tbl" aria-label="Standard cancellation windows">
+            <thead>
+              <tr><th>When you cancel</th><th>Refund</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Within 48 hours of booking and at least 14 days before check in</td>
+                <td><strong>100%</strong></td>
+                <td>Full refund minus non refundable bank or gateway fees</td>
+              </tr>
+              <tr>
+                <td>14 or more days before check in</td>
+                <td><strong>100%</strong></td>
+                <td>Minus 3 percent processing fee</td>
+              </tr>
+              <tr>
+                <td>7 to 13 days before check in</td>
+                <td><strong>50%</strong></td>
+                <td>Balance forfeited</td>
+              </tr>
+              <tr>
+                <td>3 to 6 days before check in</td>
+                <td><strong>25%</strong></td>
+                <td>Balance forfeited</td>
+              </tr>
+              <tr>
+                <td>Within 72 hours of arrival or no show</td>
+                <td><strong>0%</strong></td>
+                <td>No refund</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" id="peak">
+          <h2>Peak and festive periods</h2>
+          <p>For stays that include any of these dates, stricter rules apply:</p>
+          <ul style="margin-left:18px; line-height:1.6;">
+            <li>Peak season - 1 Dec to 31 Mar</li>
+            <li>Festive period - 20 Dec to 10 Jan</li>
+          </ul>
+          <p><strong>30 or more days before check in</strong> - 50 percent refund. <strong>Less than 30 days</strong> - 0 percent refund.</p>
+        </section>
+
+        <section class="card" id="changes">
+          <h2>Changes to your booking</h2>
+          <p>One date change is free if requested at least 14 days before check in and if the same villa is available. New rates may apply for new dates. Additional changes - LKR 3,000 admin fee per change.</p>
+        </section>
+
+        <section class="card" id="weather">
+          <h2>Weather and force majeure</h2>
+          <p>If we must cancel due to unsafe conditions or events outside anyone’s control, you can choose either a full refund or a credit voucher for the amount paid that is valid for 12 months. Experiences may be rescheduled or refunded case by case.</p>
+        </section>
+
+        <section class="card" id="noshow">
+          <h2>No show and early departure</h2>
+          <p>No show and unused nights after check in are non refundable.</p>
+        </section>
+
+        <section class="card" id="refunds">
+          <h2>Refund method and timing</h2>
+          <p>Refunds are returned to the original payment method in <strong>LKR</strong>. Banks usually complete transfers within 7 to 10 business days. International cards can take longer depending on card issuer. Any currency conversion differences are borne by the guest.</p>
+        </section>
+
+        <section class="card" id="howto">
+          <h2>How to cancel</h2>
+          <p>Please contact our team with your booking reference and guest name. We will confirm eligibility under the rules above.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <a class="btn btn-primary" href="contact.html">Request a cancellation</a>
+            <a class="btn btn-secondary" href="package.html">Review your package</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Side panel -->
+      <aside>
+        <section class="card">
+          <h2>Quick facts</h2>
+          <div class="side-list">
+            <div class="line">Free cancellation window - 48 hours if arrival is 14 days away</div>
+            <div class="line">Standard refunds - up to 100 percent minus processing</div>
+            <div class="line">Peak and festive - stricter terms apply</div>
+            <div class="line">Refund timing - 7 to 10 business days</div>
+          </div>
+          <div class="divider"></div>
+          <p class="muted">Questions about a specific case Send us a message with your reference number.</p>
+          <a class="btn btn-secondary" href="contact.html">Contact support</a>
+        </section>
+
+        <section class="card">
+          <h2>Related</h2>
+          <ul style="margin-left:18px; line-height:1.8;">
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+          </ul>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="cancellation.html">Cancellation</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

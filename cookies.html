@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cookies — Villa Marevia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.cookies-page { background:#ffffff; }
+
+    .ck-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with your banner */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 44px 0 30px;
+    }
+    .ck-hero h1{ margin:0 0 6px; font-size:clamp(1.7rem,2.6vw,2.3rem); }
+    .ck-hero p{ color:#4b5563; margin:0; }
+
+    .ck-wrap{ padding:22px 0 40px; }
+    .ck-grid{ display:grid; grid-template-columns: 280px 1fr; gap:18px; }
+    @media (max-width: 980px){ .ck-grid{ grid-template-columns: 1fr; } }
+
+    .toc{
+      position:sticky; top: calc(var(--header-h) + 10px);
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:12px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .toc h3{ margin:0 0 8px; font-size:1rem; }
+    .toc a{ display:block; color:#0ea5e9; text-decoration:none; padding:6px 4px; border-radius:8px; }
+    .toc a:hover{ background:#f0f9ff; }
+
+    .ck-card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:16px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .ck-card h2{ margin:10px 0 8px; font-size:1.25rem; }
+    .muted{ color:#6b7280; }
+
+    /* Toggles */
+    .pref-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid #e5e7eb; }
+    .pref-row:first-of-type{ border-top:0; }
+    .pref-meta{ max-width: 70ch; }
+    .toggle{ position:relative; width: 52px; height: 30px; flex:0 0 52px; }
+    .toggle input{ position:absolute; inset:0; opacity:0; }
+    .track{
+      position:absolute; inset:0; border-radius:999px; background:#e5e7eb; border:1px solid #d1d5db; transition:.15s ease;
+    }
+    .thumb{
+      position:absolute; top:2px; left:2px; width:26px; height:26px; border-radius:50%;
+      background:#fff; border:1px solid #d1d5db; box-shadow:0 1px 2px rgba(0,0,0,.08);
+      transition:.15s ease;
+    }
+    .toggle input:checked ~ .track{ background:#dbeafe; border-color:#93c5fd; }
+    .toggle input:checked ~ .thumb{ transform: translateX(22px); border-color:#93c5fd; }
+    .lock{ font-weight:700; color:#374151; font-size:.95rem; }
+
+    /* Table */
+    .ck-table{ width:100%; border-collapse: collapse; }
+    .ck-table th, .ck-table td{ padding:10px; border-bottom:1px solid #e5e7eb; text-align:left; }
+    .ck-table th{ background:#f8fafc; font-weight:800; }
+    .pill{ display:inline-block; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:4px 10px; font-size:.85rem; font-weight:700; }
+
+    /* Alerts */
+    .alert{ display:none; margin-top:10px; border-radius:10px; padding:10px; font-weight:600; }
+    .alert.show{ display:block; }
+    .alert.success{ background:#f0fdf4; border:1px solid #bbf7d0; color:#065f46; }
+  </style>
+</head>
+<body class="cookies-page">
+
+  <!-- Header (reuse your header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.php#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.php#villas">Villas</a></li>
+            <li><a href="index.php#vehicles">Vehicles</a></li>
+            <li><a href="index.php#guides">Guides</a></li>
+            <li><a href="index.php#experiences">Experiences</a></li>
+            <li><a href="index.php#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <button class="btn btn-outline" id="openSignIn" type="button">Sign in</button>
+            <button class="btn btn-outline" id="openSignUp" type="button">Sign up</button>
+            <a class="btn btn-primary" href="index.html#hero">Book now</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="ck-hero">
+    <div class="container">
+      <h1>Cookies</h1>
+      <p class="muted">How we use cookies and how you can manage your preferences.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="ck-wrap">
+    <div class="container ck-grid">
+
+      <!-- TOC -->
+      <aside class="toc" aria-label="Table of contents">
+        <h3>On this page</h3>
+        <a href="#overview">Overview</a>
+        <a href="#types">Types of cookies</a>
+        <a href="#manage">Manage preferences</a>
+        <a href="#list">Cookies used (examples)</a>
+        <a href="#contact">Contact</a>
+      </aside>
+
+      <!-- Body -->
+      <article class="ck-card">
+
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>Cookies are small text files stored on your device. We use them to make our site work, remember your choices, and improve the experience.</p>
+        </section>
+
+        <section id="types">
+          <h2>Types of cookies</h2>
+          <ul>
+            <li><strong>Strictly necessary</strong> — required for site functionality (e.g., keeping items in your booking flow). Always on.</li>
+            <li><strong>Preferences</strong> — remember settings like currency (LKR) and language.</li>
+            <li><strong>Analytics</strong> — help us understand performance (aggregated, no personal marketing).</li>
+            <li><strong>Advertising</strong> — personalize or measure ads (used only if you enable).</li>
+          </ul>
+        </section>
+
+        <section id="manage" aria-labelledby="manageTitle">
+          <h2 id="manageTitle">Manage cookie preferences</h2>
+
+          <!-- Strictly necessary (locked) -->
+          <div class="pref-row">
+            <div class="pref-meta">
+              <div class="lock">Strictly necessary</div>
+              <p class="muted">Needed for core features; cannot be disabled.</p>
+            </div>
+            <span class="pill">Always on</span>
+          </div>
+
+          <!-- Preferences -->
+          <div class="pref-row">
+            <div class="pref-meta">
+              <div><strong>Preferences</strong></div>
+              <p class="muted">Saves choices like currency (LKR) and recent searches.</p>
+            </div>
+            <label class="toggle" aria-label="Toggle preferences cookies">
+              <input type="checkbox" id="ckPref">
+              <span class="track"></span><span class="thumb"></span>
+            </label>
+          </div>
+
+          <!-- Analytics -->
+          <div class="pref-row">
+            <div class="pref-meta">
+              <div><strong>Analytics</strong></div>
+              <p class="muted">Anonymous stats that help us improve speed and usability.</p>
+            </div>
+            <label class="toggle" aria-label="Toggle analytics cookies">
+              <input type="checkbox" id="ckAnalytics">
+              <span class="track"></span><span class="thumb"></span>
+            </label>
+          </div>
+
+          <!-- Advertising -->
+          <div class="pref-row">
+            <div class="pref-meta">
+              <div><strong>Advertising</strong></div>
+              <p class="muted">Used for personalized ads and measurement (if enabled).</p>
+            </div>
+            <label class="toggle" aria-label="Toggle advertising cookies">
+              <input type="checkbox" id="ckAds">
+              <span class="track"></span><span class="thumb"></span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button id="savePrefs" class="btn btn-primary">Save preferences</button>
+            <button id="allowAll" class="btn btn-outline">Allow all</button>
+            <button id="resetPrefs" class="btn btn-outline">Reset</button>
+          </div>
+
+          <div id="prefSaved" class="alert success" role="status" aria-live="polite">
+            Preferences saved. You can change them anytime on this page.
+          </div>
+        </section>
+
+        <section id="list">
+          <h2>Cookies used (examples)</h2>
+          <p class="muted">This is an illustrative list. Replace names & durations with your actual setup.</p>
+          <div style="overflow:auto;">
+            <table class="ck-table" aria-label="Example cookies">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Purpose</th>
+                  <th>Type</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>vm_session</td>
+                  <td>Maintain logged-in session</td>
+                  <td>Strictly necessary</td>
+                  <td>Session</td>
+                </tr>
+                <tr>
+                  <td>vm_currency</td>
+                  <td>Remember currency (LKR)</td>
+                  <td>Preferences</td>
+                  <td>6 months</td>
+                </tr>
+                <tr>
+                  <td>_ga</td>
+                  <td>Analytics (Google Analytics)</td>
+                  <td>Analytics</td>
+                  <td>13 months</td>
+                </tr>
+                <tr>
+                  <td>_fbp</td>
+                  <td>Facebook ads measurement</td>
+                  <td>Advertising</td>
+                  <td>3 months</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>Email: <a href="mailto:hello@marevia.example">hello@marevia.example</a> · Phone: <a href="tel:+94770000000">+94 77 000 0000</a></p>
+          <p class="muted">For full details, see our <a href="privacy.html">Privacy Policy</a>.</p>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html" aria-current="page">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie preferences logic (no external libs) -->
+  <script>
+    (function(){
+      const PREF_KEY = 'vm_cookie_prefs';
+      const ONE_YEAR = 60 * 60 * 24 * 365;
+
+      const el = (id) => document.getElementById(id);
+      const ckPref = el('ckPref');
+      const ckAnalytics = el('ckAnalytics');
+      const ckAds = el('ckAds');
+      const saved = el('prefSaved');
+
+      function readPrefs(){
+        try { return JSON.parse(decodeURIComponent((document.cookie.split('; ').find(r => r.startsWith(PREF_KEY+'=')) || '').split('=')[1] || '{}')); }
+        catch(e){ try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); } catch(e2){ return {}; } }
+      }
+      function writePrefs(p){
+        const v = encodeURIComponent(JSON.stringify(p));
+        document.cookie = `${PREF_KEY}=${v}; Max-Age=${ONE_YEAR}; Path=/; SameSite=Lax`;
+        try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch {}
+      }
+      function init(){
+        const p = readPrefs();
+        ckPref.checked = !!p.preferences;
+        ckAnalytics.checked = !!p.analytics;
+        ckAds.checked = !!p.ads;
+      }
+      function save(show=true){
+        const p = {
+          necessary: true,
+          preferences: ckPref.checked,
+          analytics: ckAnalytics.checked,
+          ads: ckAds.checked,
+          updatedAt: new Date().toISOString()
+        };
+        writePrefs(p);
+        if (show) { saved.classList.add('show'); setTimeout(()=>saved.classList.remove('show'), 2000); }
+      }
+
+      el('savePrefs').addEventListener('click', () => save(true));
+      el('allowAll').addEventListener('click', () => {
+        ckPref.checked = ckAnalytics.checked = ckAds.checked = true;
+        save(true);
+      });
+      el('resetPrefs').addEventListener('click', () => {
+        ckPref.checked = ckAnalytics.checked = ckAds.checked = false;
+        save(true);
+      });
+
+      init();
+
+      // If opened from a banner link like cookies.html?open=1, scroll to manage
+      const qp = new URLSearchParams(location.search);
+      if (qp.get('open') === '1') {
+        document.getElementById('manage')?.scrollIntoView({ behavior:'smooth' });
+      }
+    })();
+  </script>
+</body>
+</html>

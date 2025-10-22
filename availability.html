@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check Dates — Villa Marevia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ---- Page-specific light styles (bright, elegant) ---- */
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.avail-page { background:#ffffff; }
+
+    .avail-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with your banner image if desired */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 44px 0 30px;
+    }
+    .avail-hero h1{ margin:0 0 6px; font-size:clamp(1.7rem,2.6vw,2.3rem); }
+    .avail-hero p{ color:#4b5563; margin:0; }
+
+    .avail-wrap{ padding: 20px 0 40px; display:grid; gap:14px; }
+    .toolbar{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:10px 12px;
+      box-shadow:0 10px 24px rgba(0,0,0,.06);
+    }
+    .toolbar-left{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .villa-pill{
+      background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:6px 10px; font-weight:700;
+      color:#1f2937;
+    }
+    .nav-btns{ display:flex; gap:8px; }
+    .nav-btn{
+      height:40px; min-width:40px; display:grid; place-items:center; border:1px solid #e5e7eb; border-radius:10px;
+      background:#fff; cursor:pointer; font-weight:700; color:#111827; text-decoration:none;
+    }
+    .nav-btn:hover{ border-color:#d1d5db; box-shadow:0 8px 22px rgba(0,0,0,.08); }
+
+    .cal-legend{
+      display:flex; gap:10px; flex-wrap:wrap; color:#374151; font-size:.95rem;
+    }
+    .lg{ display:inline-flex; align-items:center; gap:6px; }
+    .dot{ width:10px; height:10px; border-radius:999px; display:inline-block; border:1px solid #d1d5db; }
+
+    .cal-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; }
+    @media (max-width: 980px){ .cal-grid{ grid-template-columns: 1fr; } }
+
+    .month{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; overflow:hidden;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .month-h{
+      padding:10px 12px; border-bottom:1px solid #e5e7eb; background:linear-gradient(180deg,#fff,#f8fafc);
+      font-weight:800;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .month-body{ padding:10px 10px 12px; }
+
+    .dow{ display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; margin-bottom:6px; color:#6b7280; font-weight:700; font-size:.9rem; }
+    .dg{ display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; }
+
+    .day{
+      height:40px; border:1px solid #e5e7eb; border-radius:10px; background:#fff; color:#111827;
+      display:flex; align-items:center; justify-content:center; font-weight:600;
+      position:relative; user-select:none; cursor:pointer;
+      transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease, background .15s ease;
+    }
+    .day:hover{ border-color:#d1d5db; box-shadow:0 8px 20px rgba(0,0,0,.06); transform:translateY(-1px); }
+    .day[disabled]{ cursor:not-allowed; opacity:.5; filter:grayscale(.1); }
+
+    /* Availability states */
+    .is-past{ background:#fafafa; color:#9ca3af; }
+    .is-blocked{ background:#fee2e2; border-color:#fecaca; color:#b91c1c; }
+    .is-limited{ background:#fef3c7; border-color:#fde68a; color:#92400e; }
+    .is-free{ background:#ecfeff; border-color:#bae6fd; color:#0c4a6e; }
+
+    /* Selection range */
+    .is-selected{ outline: 3px solid rgba(14,165,233,.35); outline-offset: 0; }
+    .is-inrange{ background: linear-gradient(180deg,#e0f2fe,#f0fdf4); border-color:#bae6fd; }
+
+    .summary{
+      background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:12px;
+      box-shadow:0 10px 24px rgba(0,0,0,.06); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    }
+    .sum-left{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; color:#374151; }
+    .sum-pill{ background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:6px 10px; font-weight:700; }
+
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+    .actions .btn{ height:40px; padding:0 14px; }
+  </style>
+</head>
+<body class="avail-page">
+
+  <!-- Header (reuse your responsive header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.html#villas">Villas</a></li>
+            <li><a href="index.html#vehicles">Vehicles</a></li>
+            <li><a href="index.html#guides">Guides</a></li>
+            <li><a href="index.html#experiences">Experiences</a></li>
+            <li><a href="index.html#about">About</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-outline" href="/signin">Sign in</a>
+            <a class="btn btn-primary" href="index.html#hero">Book now</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page hero -->
+  <section class="avail-hero">
+    <div class="container">
+      <h1>Check All Dates</h1>
+      <p id="villaNameLine">Availability calendar</p>
+    </div>
+  </section>
+
+  <main class="container avail-wrap">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span class="villa-pill" id="villaPill">Selected villa: All</span>
+        <div class="cal-legend" aria-label="Legend">
+          <span class="lg"><span class="dot" style="background:#ecfeff;border-color:#bae6fd;"></span>Available</span>
+          <span class="lg"><span class="dot" style="background:#fef3c7;border-color:#fde68a;"></span>Limited</span>
+          <span class="lg"><span class="dot" style="background:#fee2e2;border-color:#fecaca;"></span>Sold out</span>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="nav-btn" id="prevBtn" aria-label="Previous months">‹</button>
+        <button class="nav-btn" id="nextBtn" aria-label="Next months">›</button>
+      </div>
+    </div>
+
+    <!-- Calendars -->
+    <div class="cal-grid" id="calGrid" aria-live="polite"></div>
+
+    <!-- Summary -->
+    <div class="summary" id="summary">
+      <div class="sum-left">
+        <span class="sum-pill" id="sumDates">Pick check-in and check-out</span>
+        <span class="sum-pill" id="sumNights">Nights: 0</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-outline" id="clearBtn" type="button">Clear</button>
+        <a class="btn btn-primary" id="continueBtn" href="#" aria-disabled="true">Continue</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (compact, reuse yours if you prefer) -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/cookies">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tiny calendar renderer (no libs) -->
+  <script>
+    (function () {
+      /* ----- Helpers ----- */
+      const qs = (s, r = document) => r.querySelector(s);
+      const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const pad = (n) => (n < 10 ? '0' + n : '' + n);
+
+      const params = new URLSearchParams(location.search);
+      const villa = params.get('villa') || 'All';
+
+      const villaLine = qs('#villaNameLine');
+      const villaPill = qs('#villaPill');
+      villaLine.textContent = villa !== 'All' ? `Availability for ${villa}` : 'Availability calendar';
+      villaPill.textContent = `Selected villa: ${villa}`;
+
+      const calGrid = qs('#calGrid');
+      const prevBtn = qs('#prevBtn');
+      const nextBtn = qs('#nextBtn');
+
+      const sumDates = qs('#sumDates');
+      const sumNights = qs('#sumNights');
+      const contBtn  = qs('#continueBtn');
+      const clearBtn = qs('#clearBtn');
+
+      // Start month from query (?month=YYYY-MM) or current
+      const monthParam = params.get('month');
+      const start = monthParam ? new Date(monthParam + '-01T00:00:00') : new Date();
+      start.setDate(1);
+
+      let offsetMonths = 0;      // relative to 'start'
+      const VISIBLE = 3;         // show 3 months at a time
+
+      let checkIn = null, checkOut = null;
+
+      function isPast(d) {
+        const today = new Date(); today.setHours(0,0,0,0);
+        const dd = new Date(d);  dd.setHours(0,0,0,0);
+        return dd < today;
+      }
+
+      // Deterministic pseudo-availability (replace with real API later)
+      function availabilityFor(date) {
+        if (isPast(date)) return 'past';
+        // Make it stable but varied by villa and date
+        const seed = (villa.charCodeAt(0) || 86) + date.getMonth()*13 + date.getDate()*7;
+        if (seed % 11 === 0) return 'blocked';   // sold out
+        if (seed % 5 === 0)  return 'limited';   // limited
+        return 'free';
+      }
+
+      function formatRange(ci, co) {
+        if (!ci || !co) return 'Pick check-in and check-out';
+        const opts = { month: 'short', day: 'numeric' };
+        return ci.toLocaleDateString(undefined, opts) + ' → ' + co.toLocaleDateString(undefined, opts);
+      }
+      function nightDiff(ci, co) {
+        if (!ci || !co) return 0;
+        const ms = co - ci;
+        return ms > 0 ? Math.round(ms / 86400000) : 0;
+      }
+
+      function isSameDay(a,b){ return a && b && a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+      function inRange(d, a, b){ if(!a || !b) return false; const x = d.getTime(), m = Math.min(a,b).getTime(), M = Math.max(a,b).getTime(); return x>m && x<M; }
+
+      function render() {
+        calGrid.innerHTML = '';
+        for (let m = 0; m < VISIBLE; m++) {
+          const d = new Date(start);
+          d.setMonth(d.getMonth() + offsetMonths + m);
+
+          const y = d.getFullYear();
+          const mo = d.getMonth();
+          const firstDay = new Date(y, mo, 1);
+          const lastDay  = new Date(y, mo + 1, 0);
+          const startDow = firstDay.getDay(); // 0=Sun..6=Sat
+
+          const monthEl = document.createElement('section');
+          monthEl.className = 'month';
+          monthEl.innerHTML = `
+            <div class="month-h">
+              <div>${firstDay.toLocaleString(undefined, { month: 'long', year: 'numeric' })}</div>
+            </div>
+            <div class="month-body">
+              <div class="dow">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+              </div>
+              <div class="dg"></div>
+            </div>
+          `;
+          const grid = qs('.dg', monthEl);
+
+          // Empty cells before the 1st
+          for (let i = 0; i < startDow; i++) {
+            const ph = document.createElement('div');
+            grid.appendChild(ph);
+          }
+
+          for (let day = 1; day <= lastDay.getDate(); day++) {
+            const cellDate = new Date(y, mo, day);
+            const state = availabilityFor(cellDate);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `day ${state === 'past' ? 'is-past' : state === 'blocked' ? 'is-blocked' : state === 'limited' ? 'is-limited' : 'is-free'}`;
+            btn.textContent = day;
+
+            btn.setAttribute('aria-label', `${cellDate.toDateString()} — ${state}`);
+            if (state === 'past' || state === 'blocked') btn.disabled = true;
+
+            // selection styles
+            if (isSameDay(cellDate, checkIn) || isSameDay(cellDate, checkOut)) btn.classList.add('is-selected');
+            if (inRange(cellDate, checkIn, checkOut)) btn.classList.add('is-inrange');
+
+            btn.addEventListener('click', () => {
+              // If no check-in yet, set it
+              if (!checkIn || (checkIn && checkOut)) {
+                checkIn = cellDate; checkOut = null;
+              } else {
+                // Second click: if after checkIn, set checkOut; else swap
+                if (cellDate.getTime() >= checkIn.getTime()) {
+                  checkOut = cellDate;
+                } else {
+                  checkOut = checkIn; checkIn = cellDate;
+                }
+              }
+              updateSummary();
+              render(); // re-render to update classes
+            });
+
+            grid.appendChild(btn);
+          }
+
+          calGrid.appendChild(monthEl);
+        }
+      }
+
+      function updateSummary() {
+        sumDates.textContent = formatRange(checkIn, checkOut);
+        sumNights.textContent = 'Nights: ' + nightDiff(checkIn, checkOut);
+
+        if (checkIn && checkOut) {
+          const ci = `${checkIn.getFullYear()}-${pad(checkIn.getMonth()+1)}-${pad(checkIn.getDate())}`;
+          const co = `${checkOut.getFullYear()}-${pad(checkOut.getMonth()+1)}-${pad(checkOut.getDate())}`;
+          const url = new URL('package.html', location.href);
+          url.searchParams.set('checkin', ci);
+          url.searchParams.set('checkout', co);
+          if (villa) url.searchParams.set('villa', villa);
+          contBtn.href = url.pathname + url.search;
+          contBtn.removeAttribute('aria-disabled');
+        } else {
+          contBtn.href = '#';
+          contBtn.setAttribute('aria-disabled', 'true');
+        }
+      }
+
+      prevBtn.addEventListener('click', () => { offsetMonths -= VISIBLE; render(); });
+      nextBtn.addEventListener('click', () => { offsetMonths += VISIBLE; render(); });
+      clearBtn.addEventListener('click', () => { checkIn = null; checkOut = null; updateSummary(); render(); });
+
+      // Initial render
+      updateSummary();
+      render();
+
+      // Close mobile nav if using checkbox nav
+      const toggle = document.getElementById('nav-toggle');
+      qsa('.nav-menu a').forEach(a => a.addEventListener('click', () => { if (toggle) toggle.checked = false; }));
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,26 @@
+=== EMAIL FAILED ===
+To: raviruban101@gmail.com
+Time: 2025-10-13 07:06:12
+Status: FAILED - Check SMTP configuration
+========================
+
+=== EMAIL FAILED ===
+To: admin@villamarevia.com
+Time: 2025-10-13 07:06:14
+Status: FAILED - Check SMTP configuration
+========================
+
+=== EMAIL FAILED TO SEND ===
+To: raviruban101@gmail.com
+Subject: Booking Confirmation - VM202510133032 - Villa Marevia
+Time: 2025-10-13 07:22:50
+Status: SMTP not configured properly
+========================
+
+=== EMAIL FAILED TO SEND ===
+To: admin@villamarevia.com
+Subject: New Booking Received - VM202510133032
+Time: 2025-10-13 07:22:52
+Status: SMTP not configured properly
+========================
+

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Villa Marevia</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --header-h: 72px; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+    body.privacy-page { background:#ffffff; }
+
+    .pv-hero{
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(14,165,233,.08), transparent 60%),
+        linear-gradient(180deg, #fff, #f8fafc),
+        url(' ') center/cover no-repeat; /* replace with your banner */
+      border-bottom: 1px solid #e5e7eb;
+      padding: 44px 0 30px;
+    }
+    .pv-hero h1{ margin:0 0 6px; font-size:clamp(1.7rem,2.6vw,2.3rem); }
+    .pv-hero p{ color:#4b5563; margin:0; }
+
+    .pv-wrap{ padding:22px 0 40px; }
+    .pv-grid{ display:grid; grid-template-columns: 280px 1fr; gap:18px; }
+    @media (max-width: 980px){ .pv-grid{ grid-template-columns: 1fr; } }
+
+    .toc{
+      position:sticky; top: calc(var(--header-h) + 10px);
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:12px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .toc h3{ margin:0 0 8px; font-size:1rem; }
+    .toc a{ display:block; color:#0ea5e9; text-decoration:none; padding:6px 4px; border-radius:8px; }
+    .toc a:hover{ background:#f0f9ff; }
+
+    .pv-card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:16px;
+      box-shadow:0 10px 28px rgba(0,0,0,.06);
+    }
+    .pv-card h2{ margin:10px 0 8px; font-size:1.25rem; }
+    .pv-card p{ color:#1f2937; }
+    .pv-card ul{ margin:0; padding-left:18px; }
+    .muted{ color:#6b7280; }
+    .tag{ display:inline-block; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:4px 10px; font-size:.85rem; font-weight:700; }
+  </style>
+</head>
+<body class="privacy-page">
+
+  <!-- Header (reuse your responsive header) -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.php#hero" class="brand">
+        <img src="logo.png" alt="Villa Marevia" class="logo-img">
+        <span class="brand-text">Villa Marevia</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" aria-controls="nav-panel"></label>
+
+        <div id="nav-panel" class="nav-inner">
+          <ul class="nav-menu">
+            <li><a href="index.php#villas">Villas</a></li>
+            <li><a href="index.php#vehicles">Vehicles</a></li>
+            <li><a href="index.php#guides">Guides</a></li>
+            <li><a href="index.php#experiences">Experiences</a></li>
+            <li><a href="index.php#about">About</a></li>
+            <li class="hide-on-mobile"><a href="privacy.html" aria-current="page">Privacy</a></li>
+          </ul>
+          <div class="nav-cta">
+            <button class="btn btn-outline" id="openSignIn" type="button">Sign in</button>
+            <button class="btn btn-outline" id="openSignUp" type="button">Sign up</button>
+            <a class="btn btn-primary" href="index.html#hero">Book now</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="pv-hero">
+    <div class="container">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Last updated: September 23, 2025</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="pv-wrap">
+    <div class="container pv-grid">
+      <!-- TOC -->
+      <aside class="toc" aria-label="Table of contents">
+        <h3>On this page</h3>
+        <a href="#overview">Overview</a>
+        <a href="#data-we-collect">Data we collect</a>
+        <a href="#how-we-use">How we use data</a>
+        <a href="#legal-bases">Legal bases</a>
+        <a href="#cookies">Cookies & analytics</a>
+        <a href="#payments">Payments</a>
+        <a href="#sharing">Sharing with third parties</a>
+        <a href="#retention">Retention</a>
+        <a href="#security">Security</a>
+        <a href="#your-rights">Your rights</a>
+        <a href="#children">Children’s privacy</a>
+        <a href="#intl">International transfers</a>
+        <a href="#changes">Changes</a>
+        <a href="#contact">Contact</a>
+      </aside>
+
+      <!-- Policy -->
+      <article class="pv-card">
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>We are <strong>Villa Marevia</strong> (“we”, “us”). This policy explains how we collect, use, and protect your personal data when you browse our website, build a package, or make a booking.</p>
+          <p class="muted">This document is a general template and does not constitute legal advice. Adapt to your jurisdiction and business practices.</p>
+        </section>
+
+        <section id="data-we-collect">
+          <h2>Data we collect</h2>
+          <ul>
+            <li><strong>Account & booking data:</strong> name, email, phone, guest count, dates, preferences.</li>
+            <li><strong>Payment data:</strong> handled by our payment processor; we do not store full card numbers.</li>
+            <li><strong>Usage data:</strong> pages viewed, actions on site, device/browser info, approximate location (via IP).</li>
+            <li><strong>Communications:</strong> emails, messages, support requests, reviews.</li>
+            <li><strong>Media you upload:</strong> optional photos in reviews.</li>
+          </ul>
+        </section>
+
+        <section id="how-we-use">
+          <h2>How we use data</h2>
+          <ul>
+            <li>Provide and manage bookings (villa, vehicles, guides), payments, and confirmations.</li>
+            <li>Operate features like wishlist, package builder, reviews, and notifications.</li>
+            <li>Customer support and service improvements (performance, troubleshooting, A/B tests).</li>
+            <li>Marketing with your consent (offers/newsletters) and transactional messaging.</li>
+            <li>Fraud prevention, safety, and legal compliance.</li>
+          </ul>
+        </section>
+
+        <section id="legal-bases">
+          <h2>Legal bases</h2>
+          <p>Depending on your region, we rely on one or more of: <span class="tag">contract</span> (to provide the services you request), <span class="tag">legitimate interests</span> (to improve services and prevent fraud), <span class="tag">consent</span> (for optional communications/cookies), and <span class="tag">legal obligation</span>.</p>
+        </section>
+
+        <section id="cookies">
+          <h2>Cookies & analytics</h2>
+          <p>We use essential cookies for site functionality and optional analytics cookies to improve UX. You can manage preferences via our cookie banner (where applicable). Analytics data is aggregated and pseudonymized where possible.</p>
+        </section>
+
+        <section id="payments">
+          <h2>Payments</h2>
+          <p>Payments are processed by a PCI-compliant provider. We receive status notifications (success/failure, last 4 digits, card brand) but never store full card details.</p>
+        </section>
+
+        <section id="sharing">
+          <h2>Sharing with third parties</h2>
+          <ul>
+            <li><strong>Service providers:</strong> hosting, payment processing, email/SMS, analytics—bound by contracts.</li>
+            <li><strong>Operational partners:</strong> where needed to deliver booked services (e.g., vehicle operators, guides).</li>
+            <li><strong>Legal/security:</strong> to comply with law or protect our users and services.</li>
+          </ul>
+        </section>
+
+        <section id="retention">
+          <h2>Retention</h2>
+          <p>We retain personal data only as long as necessary for bookings, legal obligations, and legitimate business purposes. You can request deletion where applicable.</p>
+        </section>
+
+        <section id="security">
+          <h2>Security</h2>
+          <p>We apply layered security (HTTPS, access controls, encryption-at-rest where supported by our providers). No method is 100% secure; report concerns to us promptly.</p>
+        </section>
+
+        <section id="your-rights">
+          <h2>Your rights</h2>
+          <p>Subject to local laws, you may have the right to access, correct, delete, or port your data, object to processing, or withdraw consent. Contact us to exercise these rights.</p>
+        </section>
+
+        <section id="children">
+          <h2>Children’s privacy</h2>
+          <p>Our site is not directed to children under 13. We do not knowingly collect data from children. If you believe a child provided data, contact us for removal.</p>
+        </section>
+
+        <section id="intl">
+          <h2>International transfers</h2>
+          <p>If data is transferred internationally, we use appropriate safeguards (e.g., standard contractual clauses) with our providers.</p>
+        </section>
+
+        <section id="changes">
+          <h2>Changes to this policy</h2>
+          <p>We may update this policy from time to time. We’ll change the “Last updated” date and, when required, notify you via the site or email.</p>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>Email: <a href="mailto:hello@marevia.example">hello@marevia.example</a> · Phone: <a href="tel:+94770000000">+94 77 000 0000</a></p>
+          <p>Address: Villa Marevia, South Coast, Sri Lanka</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="ft-bottom">
+        <ul class="legal-links">
+          <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="/cookies">Cookies</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="copyright">© <span id="year">2025</span> Villa Marevia. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- If you’ve already added Sign-in/Sign-up modals on index.html and want them here too, include those components or link to a sign-in page -->
+</body>
+</html>
